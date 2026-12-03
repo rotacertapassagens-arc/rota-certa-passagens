@@ -282,7 +282,7 @@ ${renderBlocks(body, ctx, Boolean(pdfTopo))}
       <aside class="post-cta" data-reveal>
         <h2>${ctaTitulo}</h2>
         <p>Conte de onde você sai e as datas. A nossa equipe prepara a proposta de voo, em dinheiro ou em milhas, e responde por e-mail em até 48 horas.</p>
-        <a class="btn btn-gold" href="${esc(proposta)}">Pedir proposta de voo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-gold" href="${esc(proposta)}" rel="nofollow">Pedir proposta de voo <span aria-hidden="true">→</span></a>
       </aside>
       <p class="post-note">Regras de entrada, horários e ingressos mudam. Confira sempre nos canais oficiais antes de viajar.</p>
     </div>
@@ -373,7 +373,8 @@ async function publishedPosts(env: Env) {
 async function sitemap(env: Env) {
   const posts = await env.DB.prepare(`SELECT slug, updated_at FROM blog_posts WHERE status='published' ORDER BY published_at DESC`).all<{ slug: string; updated_at: string }>();
   const hoje = new Date().toISOString().slice(0, 10);
-  const fixas = ['/', '/app', '/proposta-voo', '/parceiros', '/politica-privacidade-parceiros', '/blog/'];
+  // /app, /proposta-voo e a política de privacidade não precisam ranquear (Semrush, 03/12/2026).
+  const fixas = ['/', '/parceiros', '/blog/'];
   const urls = [
     ...fixas.map((u) => ({ loc: u, lastmod: hoje })),
     ...posts.results.map((p) => ({ loc: `/blog/${p.slug}`, lastmod: p.updated_at.slice(0, 10) })),

@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin-blog
+Disallow: /financeiro
+Disallow: /recibo
+Disallow: /painel-parceiro
+Disallow: /master-invite
+Disallow: /parceiro-convite
+Disallow: /reset-password
+Disallow: /blog/preview/
+Disallow: /api/
+
+Sitemap: https://rotacertapassagens.com/sitemap.xml
