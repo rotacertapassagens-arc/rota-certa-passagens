@@ -116,15 +116,12 @@ describe('Guias de viagem (blog) no painel: Worker + D1 local', () => {
     expect(indiceHtml).toContain('pc-featured');
     expect((await worker.fetch('/blog', { redirect: 'manual' })).status).toBe(301);
 
-    const roma = await worker.fetch('/blog/roma-em-4-dias');
-    expect(roma.status).toBe(200);
-    const romaHtml = await roma.text();
-    expect(romaHtml).toContain('<span class="num">Dia 1</span>Roma Antiga');
-    expect(romaHtml).toContain('<strong>Coliseu</strong>');
-    expect(romaHtml).toContain('href="/proposta-voo?destino=Roma"');
-    expect(romaHtml).toContain('<link rel="canonical" href="https://rotacertapassagens.com/blog/roma-em-4-dias">');
-    expect(romaHtml).toContain('"@type":"BlogPosting"');
-    expect(romaHtml).toContain('Outros <em>guias</em>');
+    // guias repetidos (migration 0058): o antigo responde 301 para o guia completo, mantendo a query
+    const roma = await worker.fetch('/blog/roma-em-4-dias?utm_source=ig', { redirect: 'manual' });
+    expect(roma.status).toBe(301);
+    expect(roma.headers.get('location')).toBe('/blog/roma-em-3-dias?utm_source=ig');
+    expect((await worker.fetch('/blog/lisboa-em-3-dias', { redirect: 'manual' })).headers.get('location')).toBe('/blog/guia-lisboa-em-3-dias');
+    expect((await worker.fetch('/blog/paris-primeira-viagem', { redirect: 'manual' })).headers.get('location')).toBe('/blog/paris-em-4-dias');
     expect((await worker.fetch('/blog/voltar-ao-brasil-nas-ferias').then((r) => r.text()))).toContain('Vai voltar ao Brasil?');
 
     // guia monetizado de Roma: entra como rascunho (invisível) e o endereço curto já aponta para ele
@@ -205,7 +202,7 @@ describe('Guias de viagem (blog) no painel: Worker + D1 local', () => {
     const sitemap = await worker.fetch('/sitemap.xml');
     expect(sitemap.status).toBe(200);
     const sitemapXml = await sitemap.text();
-    expect(sitemapXml).toContain('https://rotacertapassagens.com/blog/roma-em-4-dias');
+    expect(sitemapXml).not.toContain('https://rotacertapassagens.com/blog/roma-em-4-dias');
     expect(sitemapXml).toContain('https://rotacertapassagens.com/proposta-voo');
 
     // --- categoria "Dicas de viagem" (migrations 0036 e 0037): 5 artigos já publicados -----------------

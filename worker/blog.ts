@@ -393,6 +393,16 @@ async function media(req: Request, env: Env, id: string, variant: string) {
   return res;
 }
 
+/**
+ * Guias repetidos que disputavam a mesma busca (Semrush, 03/12/2026): o antigo responde 301 para o guia
+ * completo (o que tem PDF e endereço curto). A migration 0058 tira os antigos do ar (status 'draft').
+ */
+export const GUIAS_FUNDIDOS: Record<string, string> = {
+  'lisboa-em-3-dias': 'guia-lisboa-em-3-dias',
+  'roma-em-4-dias': 'roma-em-3-dias',
+  'paris-primeira-viagem': 'paris-em-4-dias',
+};
+
 /** Rotas públicas: /blog/, /blog/<slug>, /blog/preview/<id>, /guia/<curto>, /media/blog/<id>/<g|m>, /sitemap.xml. */
 export async function blogPublic(req: Request, env: Env, url: URL, deps: BlogDeps): Promise<Response | null> {
   if (req.method !== 'GET' && req.method !== 'HEAD') return null;
@@ -424,6 +434,8 @@ export async function blogPublic(req: Request, env: Env, url: URL, deps: BlogDep
   }
   const slug = p.match(/^\/blog\/([a-z0-9-]{1,80})\/?$/);
   if (slug) {
+    const destino301 = Object.hasOwn(GUIAS_FUNDIDOS, slug[1]!) ? GUIAS_FUNDIDOS[slug[1]!] : undefined;
+    if (destino301) return new Response(null, { status: 301, headers: { location: `/blog/${destino301}${url.search}`, 'cache-control': 'public, max-age=86400' } });
     const post = await env.DB.prepare(`SELECT ${POST_COLUMNS} FROM blog_posts p JOIN blog_regions r ON r.id=p.region_id WHERE p.slug=? AND p.status='published'`).bind(slug[1]).first<Post>();
     if (!post) return htmlResponse(notFoundPage(env), 404);
     const outros = (await publishedPosts(env)).filter((o) => o.id !== post.id);
