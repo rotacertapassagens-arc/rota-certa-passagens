@@ -227,3 +227,4 @@ h1,h2,h3,h4{ font-family:var(--font-display); font-weight:600; line-height:1.15;
 /* Entrada suave ao rolar (home-fx.js) */
 .fx-wait{ opacity:0; transform:translateY(26px); }
 .fx-wait.is-in{ opacity:1; transform:none; transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s), transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+.bl-hubs{ margin-top:14px; font-size:.95rem; } .bl-hubs a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
