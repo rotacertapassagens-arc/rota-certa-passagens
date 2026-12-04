@@ -203,7 +203,9 @@ describe('Guias de viagem (blog) no painel: Worker + D1 local', () => {
     expect(sitemap.status).toBe(200);
     const sitemapXml = await sitemap.text();
     expect(sitemapXml).not.toContain('https://rotacertapassagens.com/blog/roma-em-4-dias');
-    expect(sitemapXml).toContain('https://rotacertapassagens.com/proposta-voo');
+    expect(sitemapXml).toContain('https://rotacertapassagens.com/parceiros');
+    expect(sitemapXml).toContain('https://rotacertapassagens.com/blog/europa');
+    expect(sitemapXml).not.toContain('https://rotacertapassagens.com/proposta-voo');
 
     // --- categoria "Dicas de viagem" (migrations 0036 e 0037): 5 artigos já publicados -----------------
     expect(indiceHtml).toContain('data-regiao="dicas-de-viagem"'); // cartões e botão do filtro
