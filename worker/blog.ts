@@ -262,14 +262,14 @@ function postPage(env: Env, p: Post, related: Post[], preview: boolean, local = 
       <picture>${p.cover_url_small ? `\n        <source media="(max-width: 700px)" srcset="${esc(p.cover_url_small)}">` : ''}
         <img class="ph-bg" src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">
       </picture>` : '';
-  return `${head(env, { titulo: `${p.title} | Rota Certa Passagens`, descricao: p.summary, url, imagem: p.cover_url, tipo: 'article', jsonLd: preview ? undefined : jsonLd, noindex: preview })}${header(false)}
+  return `${head(env, { titulo: tituloDaAba(p.title), descricao: p.summary, url, imagem: p.cover_url, tipo: 'article', jsonLd: preview ? undefined : jsonLd, noindex: preview })}${header(false)}
 ${preview ? `<div class="bl-preview" role="status">Pré-visualização. ${p.status === 'published' ? 'Este guia está publicado.' : 'Este guia ainda não está publicado: só quem está no painel vê esta página.'}</div>` : ''}
 <main>
   <article>
     <header class="post-hero">${capa}
       <div class="wrap">
         <nav class="crumbs" aria-label="Você está em">
-          <a href="/">Início</a><span aria-hidden="true">›</span><a href="/blog/">Guias de viagem</a><span aria-hidden="true">›</span><a href="/blog/#${esc(p.region_id)}">${esc(p.region_name)}</a>
+          <a href="/">Início</a><span aria-hidden="true">›</span><a href="/blog/">Guias de viagem</a><span aria-hidden="true">›</span><a href="${Object.hasOwn(HUBS, p.region_id) ? `/blog/${p.region_id}` : `/blog/#${esc(p.region_id)}`}">${esc(p.region_name)}</a>
         </nav>
         <h1>${titleHtml(p)}</h1>
         <p class="post-lede">${esc(p.lede || p.summary)}</p>
@@ -282,7 +282,7 @@ ${renderBlocks(body, ctx, Boolean(pdfTopo))}
       <aside class="post-cta" data-reveal>
         <h2>${ctaTitulo}</h2>
         <p>Conte de onde você sai e as datas. A nossa equipe prepara a proposta de voo, em dinheiro ou em milhas, e responde por e-mail em até 48 horas.</p>
-        <a class="btn btn-gold" href="${esc(proposta)}">Pedir proposta de voo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-gold" href="${esc(proposta)}" rel="nofollow">Pedir proposta de voo <span aria-hidden="true">→</span></a>
       </aside>
       <p class="post-note">Regras de entrada, horários e ingressos mudam. Confira sempre nos canais oficiais antes de viajar.</p>
     </div>
@@ -299,11 +299,26 @@ ${related.map((o) => card(o, 'h3')).join('\n')}
 ${footer(['/assets/home-fx.js'])}`;
 }
 
-function indexPage(env: Env, posts: Post[], regions: { id: string; name: string }[]) {
-  const descricao = 'Roteiros, bairros e dicas práticas para viajar entre o Brasil, Portugal e a Europa, escritos pela equipe da Rota Certa.';
+/**
+ * Páginas por região (Semrush, 03/12/2026): uma URL rastreável por região, ligada pelo breadcrumb de cada guia.
+ * `regioes` = region_id do D1 que entram na página.
+ */
+export const HUBS: Record<string, { regioes: string[]; nome: string; titulo: string; h1: string; descricao: string }> = {
+  portugal: { regioes: ['portugal'], nome: 'Portugal', titulo: 'Guias de Portugal: o que fazer em cada cidade | Rota Certa', h1: 'Guias de viagem de <em>Portugal</em>', descricao: 'Roteiros de Lisboa, Porto, Sintra, Évora, Aveiro, Faro e Fátima: o que fazer em cada cidade, valores em euros e em reais e o guia em PDF de graça.' },
+  europa: { regioes: ['europa', 'portugal'], nome: 'Europa', titulo: 'Guias da Europa: roteiros por cidade | Rota Certa', h1: 'Guias de viagem da <em>Europa</em>', descricao: 'Roteiros de Paris, Roma, Londres, Barcelona, Madri, Amsterdam, Praga, Portugal e mais: o que fazer em cada cidade, dia a dia, com o guia em PDF de graça.' },
+  'america-do-sul': { regioes: ['america-do-sul'], nome: 'América do Sul', titulo: 'Guias da América do Sul: roteiros | Rota Certa', h1: 'Guias de viagem da <em>América do Sul</em>', descricao: 'Roteiros de Buenos Aires, Santiago, Atacama, Cusco e Machu Picchu, Cartagena e Montevidéu: o que fazer em cada destino, com o guia em PDF de graça.' },
+};
+
+function linksDosHubs(atual?: string) {
+  return `<p class="bl-hubs">Guias por região: ${Object.entries(HUBS).map(([k, h]) => k === atual ? `<strong>${esc(h.nome)}</strong>` : `<a href="/blog/${k}">${esc(h.nome)}</a>`).join(' · ')}</p>`;
+}
+
+function indexPage(env: Env, posts: Post[], regions: { id: string; name: string }[], hub?: string) {
+  const h = hub ? HUBS[hub] : undefined;
+  const descricao = h ? h.descricao : 'Roteiros, bairros e dicas práticas para viajar entre o Brasil, Portugal e a Europa, escritos pela equipe da Rota Certa.';
   const destaque = posts.find((p) => p.featured);
   const ordem = destaque ? [destaque, ...posts.filter((p) => p !== destaque)] : posts;
-  return `${head(env, { titulo: 'Guias de viagem | Rota Certa Passagens', descricao, url: '/blog/' })}${header(true)}
+  return `${head(env, { titulo: h ? h.titulo : 'Guias de viagem | Rota Certa Passagens', descricao, url: h ? `/blog/${hub}` : '/blog/' })}${header(true)}
 
 <main>
   <section class="bl-hero">
@@ -313,8 +328,9 @@ function indexPage(env: Env, posts: Post[], regions: { id: string; name: string 
     </picture>
     <div class="wrap">
       <p class="eyebrow">Guias de viagem</p>
-      <h1>Inspiração e dicas para a sua <em>próxima viagem</em></h1>
-      <p>Roteiros, bairros e cuidados práticos para viajar entre o Brasil, Portugal e a Europa, escritos pela equipe da Rota Certa.</p>
+      <h1>${h ? h.h1 : 'Inspiração e dicas para a sua <em>próxima viagem</em>'}</h1>
+      <p>${h ? esc(h.descricao) : 'Roteiros, bairros e cuidados práticos para viajar entre o Brasil, Portugal e a Europa, escritos pela equipe da Rota Certa.'}</p>
+      ${linksDosHubs(hub)}
     </div>
   </section>
 
@@ -361,6 +377,12 @@ function notFoundPage(env: Env) {
 ${footer([])}`;
 }
 
+/** Title da aba e do Google: até 60 caracteres (Semrush, 03/12/2026). A marca curta só entra se couber. */
+export function tituloDaAba(titulo: string) {
+  const comMarca = `${titulo} | Rota Certa`;
+  return comMarca.length <= 60 ? comMarca : titulo;
+}
+
 function htmlResponse(body: string, status = 200, extra: Record<string, string> = {}) {
   return new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate', 'content-security-policy': CSP, ...extra } });
 }
@@ -373,7 +395,8 @@ async function publishedPosts(env: Env) {
 async function sitemap(env: Env) {
   const posts = await env.DB.prepare(`SELECT slug, updated_at FROM blog_posts WHERE status='published' ORDER BY published_at DESC`).all<{ slug: string; updated_at: string }>();
   const hoje = new Date().toISOString().slice(0, 10);
-  const fixas = ['/', '/app', '/proposta-voo', '/parceiros', '/politica-privacidade-parceiros', '/blog/'];
+  // /app, /proposta-voo e a política de privacidade não precisam ranquear (Semrush, 03/12/2026).
+  const fixas = ['/', '/parceiros', '/blog/', ...Object.keys(HUBS).map((k) => `/blog/${k}`)];
   const urls = [
     ...fixas.map((u) => ({ loc: u, lastmod: hoje })),
     ...posts.results.map((p) => ({ loc: `/blog/${p.slug}`, lastmod: p.updated_at.slice(0, 10) })),
@@ -393,6 +416,28 @@ async function media(req: Request, env: Env, id: string, variant: string) {
   return res;
 }
 
+/**
+ * Guias repetidos que disputavam a mesma busca (Semrush, 03/12/2026): o antigo responde 301 para o guia
+ * completo (o que tem PDF e endereço curto). A migration 0058 tira os antigos do ar (status 'draft').
+ */
+export const GUIAS_FUNDIDOS: Record<string, string> = {
+  'lisboa-em-3-dias': 'guia-lisboa-em-3-dias',
+  'roma-em-4-dias': 'roma-em-3-dias',
+  'paris-primeira-viagem': 'paris-em-4-dias',
+};
+
+/**
+ * 3 guias vizinhos em rodízio: os 3 seguintes da mesma região, em ordem de slug e dando a volta. Assim cada guia
+ * recebe link de outros guias (antes todos linkavam os 3 primeiros da região). Completa com outras regiões.
+ */
+export function vizinhos<T extends { id: string; slug: string; region_id: string }>(todos: T[], post: T, n = 3): T[] {
+  const mesma = todos.filter((o) => o.region_id === post.region_id).sort((a, b) => a.slug.localeCompare(b.slug));
+  const i = mesma.findIndex((o) => o.id === post.id);
+  const roda = i < 0 ? mesma : [...mesma.slice(i + 1), ...mesma.slice(0, i)];
+  const outras = todos.filter((o) => o.region_id !== post.region_id && o.id !== post.id);
+  return [...roda, ...outras].slice(0, n);
+}
+
 /** Rotas públicas: /blog/, /blog/<slug>, /blog/preview/<id>, /guia/<curto>, /media/blog/<id>/<g|m>, /sitemap.xml. */
 export async function blogPublic(req: Request, env: Env, url: URL, deps: BlogDeps): Promise<Response | null> {
   if (req.method !== 'GET' && req.method !== 'HEAD') return null;
@@ -407,6 +452,14 @@ export async function blogPublic(req: Request, env: Env, url: URL, deps: BlogDep
     const slugGuia = Object.hasOwn(GUIAS_CURTOS, curto[1]!) ? GUIAS_CURTOS[curto[1]!] : undefined;
     if (!slugGuia) return htmlResponse(notFoundPage(env), 404, { 'cache-control': 'no-store' });
     return new Response(null, { status: 302, headers: { location: `/blog/${slugGuia}${url.search}`, 'cache-control': 'no-store' } });
+  }
+  const hubM = p.match(/^\/blog\/([a-z-]+)\/?$/);
+  if (hubM && Object.hasOwn(HUBS, hubM[1]!)) {
+    const h = HUBS[hubM[1]!]!;
+    const posts = (await publishedPosts(env)).filter((x) => h.regioes.includes(x.region_id));
+    const comPosts = new Set(posts.map((x) => x.region_id));
+    const regions = (await env.DB.prepare('SELECT id, name FROM blog_regions ORDER BY sort_order, name').all<{ id: string; name: string }>()).results.filter((r) => comPosts.has(r.id));
+    return htmlResponse(indexPage(env, posts, regions, hubM[1]));
   }
   if (p === '/blog/') {
     const posts = await publishedPosts(env);
@@ -424,10 +477,11 @@ export async function blogPublic(req: Request, env: Env, url: URL, deps: BlogDep
   }
   const slug = p.match(/^\/blog\/([a-z0-9-]{1,80})\/?$/);
   if (slug) {
+    const destino301 = Object.hasOwn(GUIAS_FUNDIDOS, slug[1]!) ? GUIAS_FUNDIDOS[slug[1]!] : undefined;
+    if (destino301) return new Response(null, { status: 301, headers: { location: `/blog/${destino301}${url.search}`, 'cache-control': 'public, max-age=86400' } });
     const post = await env.DB.prepare(`SELECT ${POST_COLUMNS} FROM blog_posts p JOIN blog_regions r ON r.id=p.region_id WHERE p.slug=? AND p.status='published'`).bind(slug[1]).first<Post>();
     if (!post) return htmlResponse(notFoundPage(env), 404);
-    const outros = (await publishedPosts(env)).filter((o) => o.id !== post.id);
-    const related = [...outros.filter((o) => o.region_id === post.region_id), ...outros.filter((o) => o.region_id !== post.region_id)].slice(0, 3);
+    const related = vizinhos(await publishedPosts(env), post);
     return htmlResponse(postPage(env, post, related, false, isLocalHost(url.hostname)));
   }
   if (p.startsWith('/blog/')) return htmlResponse(notFoundPage(env), 404);
