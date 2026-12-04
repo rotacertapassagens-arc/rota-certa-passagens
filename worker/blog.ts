@@ -262,7 +262,7 @@ function postPage(env: Env, p: Post, related: Post[], preview: boolean, local = 
       <picture>${p.cover_url_small ? `\n        <source media="(max-width: 700px)" srcset="${esc(p.cover_url_small)}">` : ''}
         <img class="ph-bg" src="${esc(p.cover_url)}" alt="${esc(p.cover_alt || '')}" fetchpriority="high">
       </picture>` : '';
-  return `${head(env, { titulo: `${p.title} | Rota Certa Passagens`, descricao: p.summary, url, imagem: p.cover_url, tipo: 'article', jsonLd: preview ? undefined : jsonLd, noindex: preview })}${header(false)}
+  return `${head(env, { titulo: tituloDaAba(p.title), descricao: p.summary, url, imagem: p.cover_url, tipo: 'article', jsonLd: preview ? undefined : jsonLd, noindex: preview })}${header(false)}
 ${preview ? `<div class="bl-preview" role="status">Pré-visualização. ${p.status === 'published' ? 'Este guia está publicado.' : 'Este guia ainda não está publicado: só quem está no painel vê esta página.'}</div>` : ''}
 <main>
   <article>
@@ -359,6 +359,12 @@ function notFoundPage(env: Env) {
   </div>
 </main>
 ${footer([])}`;
+}
+
+/** Title da aba e do Google: até 60 caracteres (Semrush, 03/12/2026). A marca curta só entra se couber. */
+export function tituloDaAba(titulo: string) {
+  const comMarca = `${titulo} | Rota Certa`;
+  return comMarca.length <= 60 ? comMarca : titulo;
 }
 
 function htmlResponse(body: string, status = 200, extra: Record<string, string> = {}) {
