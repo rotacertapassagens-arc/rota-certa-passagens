@@ -4,6 +4,8 @@ import { parseCommissionPaidPayload, parseWeeklySummaryPayload } from '../shared
 import { d1Timestamp } from '../shared/d1Timestamp.js';
 import { emailLayout } from '../shared/emailLayout.js';
 import { calculateProgramCommission, lisbonMonthStartUtc, nextProgressiveTier, PARTNER_PRIVACY_POLICY_VERSION, type PartnerCommissionPolicy } from '../shared/partnerCommission.js';
+// Convite de parceiro: 48 h (antes 15 min, que travava quem não abria o e-mail na hora). Continua de uso único e com 5 tentativas.
+const PARTNER_INVITE_TTL_SECONDS=48*60*60;
 import { isValidSubscriptionTransition, nextChargeDate, subscriptionChargeIdempotencyKey, type SubscriptionPeriodicity } from '../shared/subscriptionSchedule.js';
 import { calculateSaleProfit, isValidIssuanceTransition, sumIssuanceDirectCostCents } from '../shared/salesProfit.js';
 import { allocationCostCents, unitCostMicros } from '../shared/mileageCost.js';
@@ -1146,9 +1148,9 @@ async function adminPartnerInvite(req:Request,env:Env,id:string){
   await env.DB.batch([
     env.DB.prepare('UPDATE partners SET user_id=?,updated_at=CURRENT_TIMESTAMP WHERE id=?').bind(userId,id),
     env.DB.prepare("UPDATE account_tokens SET used_at=CURRENT_TIMESTAMP WHERE user_id=? AND purpose='partner_invite' AND used_at IS NULL").bind(userId),
-    env.DB.prepare("INSERT INTO account_tokens(id,user_id,purpose,token_hash,expires_at) VALUES(?,?,'partner_invite',?,?)").bind(crypto.randomUUID(),userId,await digest(code,env),isoAfter(900)),
+    env.DB.prepare("INSERT INTO account_tokens(id,user_id,purpose,token_hash,expires_at) VALUES(?,?,'partner_invite',?,?)").bind(crypto.randomUUID(),userId,await digest(code,env),isoAfter(PARTNER_INVITE_TTL_SECONDS)),
   ]);
-  await sendEmail(env,userId,String(partner.email),'partner_invite','Convite para o painel de parceiros - Rota Certa Passagens',`<p>Você foi convidado(a) para acompanhar suas indicações no painel de parceiros da Rota Certa Passagens.</p><p>Seu código de ativação é: <strong data-code>${code}</strong></p><p><a data-cta href="${env.APP_ORIGIN}/parceiro-convite.html">Finalizar cadastro do parceiro</a></p><p>Use o mesmo e-mail que recebeu este convite. O código expira em 15 minutos e só pode ser usado uma vez.</p>`,`Você foi convidado(a) para o painel de parceiros da Rota Certa Passagens. Código de ativação: ${code}. Finalize em ${env.APP_ORIGIN}/parceiro-convite.html. O código expira em 15 minutos e só pode ser usado uma vez.`);
+  await sendEmail(env,userId,String(partner.email),'partner_invite','Convite para o painel de parceiros - Rota Certa Passagens',`<p>Você foi convidado(a) para acompanhar suas indicações no painel de parceiros da Rota Certa Passagens.</p><p>Seu código de ativação é: <strong data-code>${code}</strong></p><p><a data-cta href="${env.APP_ORIGIN}/parceiro-convite.html">Finalizar cadastro do parceiro</a></p><p>Use o mesmo e-mail que recebeu este convite. O código vale por 48 horas e só pode ser usado uma vez.</p>`,`Você foi convidado(a) para o painel de parceiros da Rota Certa Passagens. Código de ativação: ${code}. Finalize em ${env.APP_ORIGIN}/parceiro-convite.html. O código vale por 48 horas e só pode ser usado uma vez.`);
   await audit(env,auth.userId,'admin.partner_invite_created','partner',id);
   return reply({ok:true},201);
 }
