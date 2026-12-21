@@ -201,7 +201,7 @@ function renderPreview() {
     <div class="rc-head">
       <div class="rc-brand"><img src="/assets/logo-simbolo-claro.png" alt="">
         <div><h1>ROTA CERTA</h1><span class="sub">PASSAGENS</span>
-          <p>Instagram <b>@rotacerta.passagens</b></p><p>WhatsApp <b>+351 925 307 391</b></p><p><b>rotacertapassagens.com</b></p></div></div>
+          <p>Instagram <b>@rotacerta.passagens</b></p><p>WhatsApp <b>+351 961 511 856</b></p><p><b>rotacertapassagens.com</b></p></div></div>
       <div class="rc-head-right"><span class="tag-label">RECIBO</span><span class="number">Nº ${esc(model.number || '-')}</span><span class="date">Emitido em ${esc(fmtDay(model.issuedOn))}</span></div>
     </div>
     <div class="rc-body">
@@ -232,7 +232,7 @@ function renderPreview() {
       <div class="rc-sign"><div class="line">Rota Certa Passagens<small>Assinatura / carimbo</small></div>
         <div class="thanks">${esc(longDate(model.issuedOn))}<b>Obrigado por viajar com a Rota Certa.</b></div></div>
     </div>
-    <footer class="rc-foot"><b>ROTA CERTA PASSAGENS</b><span>@rotacerta.passagens</span><span>+351 925 307 391</span><span>rotacertapassagens.com</span></footer>`;
+    <footer class="rc-foot"><b>ROTA CERTA PASSAGENS</b><span>@rotacerta.passagens</span><span>+351 961 511 856</span><span>rotacertapassagens.com</span></footer>`;
 
   // Poucos trechos: modelo normal. Mais trechos: o recibo fica compacto ou denso para continuar em uma folha.
   const recibo = $('recibo');

@@ -9,7 +9,7 @@ import { ctaBlock, renderBlocks, type Block, type BlogParceiros, type RenderCtx 
 const VAZIO: BlogParceiros = {
   getyourguide: { partnerId: '', baseUrl: 'https://www.getyourguide.com.br' },
   carro: { url: '' },
-  contato: { whatsapp: '351925307391', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
+  contato: { whatsapp: '351961511856', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
 };
 const ctx = (over: Partial<RenderCtx> = {}): RenderCtx => ({ preview: false, local: false, destino: 'Punta Cana', campanha: 'punta-cana', parceiros: VAZIO, ...over });
 

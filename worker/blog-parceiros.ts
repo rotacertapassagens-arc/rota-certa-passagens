@@ -15,7 +15,7 @@ export const BLOG_PARCEIROS: BlogParceiros = {
   getyourguide: { partnerId: '', baseUrl: 'https://www.getyourguide.com.br' },
   carro: { url: '' },
   contato: {
-    whatsapp: '351925307391',
+    whatsapp: '351961511856',
     instagramDm: 'https://ig.me/m/rotacerta.passagens',
     email: 'contato@rotacertapassagens.com',
   },

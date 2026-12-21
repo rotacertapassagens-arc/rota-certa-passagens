@@ -10,7 +10,7 @@
  * mesma fonte: formato do protocolo, telefone, mensagem do WhatsApp e o contrato devolvido ao WHA-04.
  */
 
-export const ROTA_CERTA_WHATSAPP_NUMBER = '351925307391';
+export const ROTA_CERTA_WHATSAPP_NUMBER = '351961511856';
 
 /** Versão do texto de consentimento que cita o WhatsApp. Pedido sem ela não conta como aceite do WhatsApp. */
 export const QUOTE_CONSENT_VERSION = 'proposta-whatsapp-2026-10-01';

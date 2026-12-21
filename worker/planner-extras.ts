@@ -277,8 +277,8 @@ export async function reactivationReminders(env: Env, deps: ExtrasDeps, now = Da
     const first = esc(String(r.name || '').trim().split(/\s+/)[0] || '');
     const texto = encodeURIComponent(`Olá! Quero assinar o Premium do Planner (9,99 € por 30 dias). Meu e-mail de cadastro é ${String(r.email)}.`);
     await deps.sendEmail(env, String(r.user_id), String(r.email), 'planner_reactivation', 'Sua viagem começa em 7 dias',
-      `<p>Olá${first ? `, ${first}` : ''}.</p><p>A sua viagem <strong>${esc(r.name)}</strong> começa em 7 dias, e tudo o que você organizou continua guardado no Planner.</p><p>Assine o Premium por <strong>9,99 € (30 dias)</strong> e leve roteiro, reservas e cartão de embarque no celular, até sem internet. O pagamento é por Pix ou cartão, pelo WhatsApp.</p><p><a data-cta href="https://wa.me/351925307391?text=${texto}">Assinar pelo WhatsApp</a></p><p>Rota Certa Passagens</p>`,
-      `A sua viagem ${String(r.name)} começa em 7 dias. Assine o Premium por 9,99 € e leve tudo no celular: https://wa.me/351925307391?text=${texto}`, `reactivation-${String(r.id)}`)
+      `<p>Olá${first ? `, ${first}` : ''}.</p><p>A sua viagem <strong>${esc(r.name)}</strong> começa em 7 dias, e tudo o que você organizou continua guardado no Planner.</p><p>Assine o Premium por <strong>9,99 € (30 dias)</strong> e leve roteiro, reservas e cartão de embarque no celular, até sem internet. O pagamento é por Pix ou cartão, pelo WhatsApp.</p><p><a data-cta href="https://wa.me/351961511856?text=${texto}">Assinar pelo WhatsApp</a></p><p>Rota Certa Passagens</p>`,
+      `A sua viagem ${String(r.name)} começa em 7 dias. Assine o Premium por 9,99 € e leve tudo no celular: https://wa.me/351961511856?text=${texto}`, `reactivation-${String(r.id)}`)
       .catch(() => undefined);
     sent += 1;
   }

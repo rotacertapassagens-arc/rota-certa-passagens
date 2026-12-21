@@ -12,7 +12,7 @@ import {
 const VAZIO: BlogParceiros = {
   getyourguide: { partnerId: '', baseUrl: 'https://www.getyourguide.com.br' },
   carro: { url: '' },
-  contato: { whatsapp: '351925307391', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
+  contato: { whatsapp: '351961511856', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
 };
 const CONFIGURADO: BlogParceiros = {
   ...VAZIO,
@@ -133,7 +133,7 @@ describe('PDF, WhatsApp e contato', () => {
   });
   it('WhatsApp usa o número do site, mensagem com o destino e utm_*', () => {
     const u = new URL(new DOMParserLike(renderBlocks([{ t: 'whatsapp' }], ctx())).hrefs()[0]!);
-    expect(u.origin + u.pathname).toBe('https://wa.me/351925307391');
+    expect(u.origin + u.pathname).toBe('https://wa.me/351961511856');
     expect(u.searchParams.get('text')).toBe('Oi, Rota Certa! Vi o guia de Roma e quero cotar uma passagem para Roma.');
     expect(u.searchParams.get('utm_content')).toBe('whatsapp-1');
   });

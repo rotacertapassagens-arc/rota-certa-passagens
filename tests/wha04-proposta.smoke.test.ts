@@ -202,7 +202,7 @@ describe('WHA-04: proposta do site → WhatsApp → consulta interna (Worker + D
     const button = page.locator('#successWhatsapp');
     expect((await button.textContent())!.trim()).toBe('Continuar atendimento pelo WhatsApp');
     const href = new URL((await button.getAttribute('href'))!);
-    expect(href.origin + href.pathname).toBe('https://wa.me/351925307391');
+    expect(href.origin + href.pathname).toBe('https://wa.me/351961511856');
     expect(href.searchParams.get('text')).toBe(EXPECTED_MESSAGE(protocol));
     expect(await page.isHidden('#quoteForm')).toBe(true);
 

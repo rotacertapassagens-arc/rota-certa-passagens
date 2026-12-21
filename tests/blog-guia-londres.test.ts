@@ -19,7 +19,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const VAZIO: BlogParceiros = {
   getyourguide: { partnerId: '', baseUrl: 'https://www.getyourguide.com.br' },
   carro: { url: '' },
-  contato: { whatsapp: '351925307391', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
+  contato: { whatsapp: '351961511856', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
 };
 const ctx = (over: Partial<RenderCtx> = {}): RenderCtx => ({ preview: false, local: false, destino: 'Londres', campanha: 'londres', parceiros: VAZIO, ...over });
 const arq = (u: string) => new URL(`../public${u}`, import.meta.url);
@@ -98,7 +98,7 @@ describe('guia de Londres (content/guias/londres-em-4-dias.json)', () => {
     const previa = renderBlocks(body, ctx({ preview: true }), true);
     expect(previa.match(/cta-inativo/g)).toHaveLength(4);
     expect(previa.match(/aviso-afiliado/g)).toHaveLength(2);
-    expect(producao).toContain('https://wa.me/351925307391?text=Oi%2C%20Rota%20Certa!%20Vi%20o%20guia%20de%20Londres');
+    expect(producao).toContain('https://wa.me/351961511856?text=Oi%2C%20Rota%20Certa!%20Vi%20o%20guia%20de%20Londres');
   });
   it('migration 0027 só insere o rascunho e o atalho /guia/londres aponta para o slug', () => {
     const sql = readFileSync(new URL('../d1/migrations/0027_blog_guia_londres.sql', import.meta.url), 'utf8');

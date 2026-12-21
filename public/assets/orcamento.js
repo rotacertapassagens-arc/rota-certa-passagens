@@ -131,7 +131,7 @@ function renderPreview() {
     <div class="rc-head">
       <div class="rc-brand"><img src="/assets/logo-simbolo-claro.png" alt="">
         <div><h1>ROTA CERTA</h1><span class="sub">PASSAGENS</span>
-          <p>Instagram <b>@rotacerta.passagens</b></p><p>WhatsApp <b>+351 925 307 391</b></p><p><b>rotacertapassagens.com</b></p></div></div>
+          <p>Instagram <b>@rotacerta.passagens</b></p><p>WhatsApp <b>+351 961 511 856</b></p><p><b>rotacertapassagens.com</b></p></div></div>
       <div class="rc-head-right"><span class="tag-label">ORÇAMENTO</span><span class="number">Nº ${esc(model.number || 'a definir')}</span><span class="date">Emitido em ${esc(fmtDay(model.issuedOn))}</span></div>
     </div>
     <div class="rc-body">
@@ -159,7 +159,7 @@ function renderPreview() {
       <p class="rc-decl">${esc(model.conditions.trim() || DEFAULT_CONDITIONS)}</p>
       <div class="rc-sign"><div class="thanks">Para confirmar, responda pelo WhatsApp.<b>Obrigado por escolher a Rota Certa.</b></div></div>
     </div>
-    <footer class="rc-foot"><b>ROTA CERTA PASSAGENS</b><span>@rotacerta.passagens</span><span>+351 925 307 391</span><span>rotacertapassagens.com</span></footer>`;
+    <footer class="rc-foot"><b>ROTA CERTA PASSAGENS</b><span>@rotacerta.passagens</span><span>+351 961 511 856</span><span>rotacertapassagens.com</span></footer>`;
 
   // Poucos trechos: modelo normal. Mais trechos: o documento fica compacto ou denso para continuar em uma folha.
   const sheet = $('orcamento');

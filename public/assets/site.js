@@ -704,7 +704,7 @@ async function afterAuthentication() {
 function premiumWhatsAppUrl() {
   const email = session?.user?.email || '';
   const text = `Olá! Quero assinar o Premium do Planner (9,99 € por 30 dias).${email ? ` Meu e-mail de cadastro é ${email}.` : ''}`;
-  return `https://wa.me/351925307391?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/351961511856?text=${encodeURIComponent(text)}`;
 }
 function startCheckout() {
   const url = premiumWhatsAppUrl();
