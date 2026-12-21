@@ -26,7 +26,7 @@ describe('mensagem e link do WhatsApp', () => {
   });
   it('abre o WhatsApp da Rota Certa com a mensagem codificada', () => {
     const url = new URL(whatsappHandoffUrl('RC-2026-00125'));
-    expect(url.origin + url.pathname).toBe('https://wa.me/351925307391');
+    expect(url.origin + url.pathname).toBe('https://wa.me/351961511856');
     expect(url.searchParams.get('text')).toBe(EXPECTED_MESSAGE);
   });
 });

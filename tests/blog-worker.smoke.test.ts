@@ -330,7 +330,7 @@ describe('Guias de viagem (blog) no painel: Worker + D1 local', () => {
     expect(romaPrevia).toContain('class="cta-pdf cta-pdf-topo"'); // botão do PDF no topo, dentro do cabeçalho da página
     expect(romaPrevia.indexOf('cta-pdf-topo')).toBeLessThan(romaPrevia.indexOf('class="post-body"'));
     expect(romaPrevia).toContain('href="/guias/roma-em-3-dias.pdf?utm_source=rotacerta&amp;utm_medium=blog&amp;utm_campaign=roma&amp;utm_content=pdf-1"');
-    expect(romaPrevia).toContain('https://wa.me/351925307391?text=Oi%2C%20Rota%20Certa!%20Vi%20o%20guia%20de%20Roma');
+    expect(romaPrevia).toContain('https://wa.me/351961511856?text=Oi%2C%20Rota%20Certa!%20Vi%20o%20guia%20de%20Roma');
     expect(romaPrevia.match(/cta-inativo/g)).toHaveLength(3); // 3 passeios, ainda sem ID do GetYourGuide
     expect(romaPrevia).not.toMatch(/—|--/);
     // fotos (migration 0025): capa e og:image do próprio site, 6 fotos com crédito, lazy e com largura e altura

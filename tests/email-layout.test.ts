@@ -39,9 +39,9 @@ describe('emailLayout', () => {
   });
 
   it('tira o botão do meio da frase, mantém o texto de antes e descarta só a pontuação que sobra', () => {
-    const html = card(render('<p>É só tocar aqui: <a data-cta href="https://wa.me/351925307391?text=Ol%C3%A1&amp;x=1">Continuar atendimento pelo WhatsApp</a>.</p><p>Rota Certa Passagens</p>'));
+    const html = card(render('<p>É só tocar aqui: <a data-cta href="https://wa.me/351961511856?text=Ol%C3%A1&amp;x=1">Continuar atendimento pelo WhatsApp</a>.</p><p>Rota Certa Passagens</p>'));
     expect(html).toMatch(/<p [^>]*>É só tocar aqui:<\/p><table/);
-    expect(html).toContain('href="https://wa.me/351925307391?text=Ol%C3%A1&amp;x=1"');
+    expect(html).toContain('href="https://wa.me/351961511856?text=Ol%C3%A1&amp;x=1"');
     expect(html).toMatch(/Continuar atendimento pelo WhatsApp<\/a><\/td><\/tr><\/table><\/td><\/tr><\/table><p [^>]*>Rota Certa Passagens<\/p>/);
   });
 
@@ -67,7 +67,7 @@ describe('emailLayout', () => {
   });
 
   it('usa a versão em texto como prévia oculta, escapada e sem o endereço cru', () => {
-    const html = render('<p>Olá.</p>', { preheader: 'Olá, <b>Maria</b> & cia. Protocolo: RC-2026-00042. O atendimento continua pelo WhatsApp: https://wa.me/351925307391?text=abc' });
+    const html = render('<p>Olá.</p>', { preheader: 'Olá, <b>Maria</b> & cia. Protocolo: RC-2026-00042. O atendimento continua pelo WhatsApp: https://wa.me/351961511856?text=abc' });
     const preheader = /<div style="display:none;[^"]*">([\s\S]*?)<\/div>/.exec(html)?.[1] ?? '';
     expect(preheader.startsWith('Olá, &lt;b&gt;Maria&lt;/b&gt; &amp; cia. Protocolo: RC-2026-00042.')).toBe(true);
     expect(preheader).not.toContain('wa.me');

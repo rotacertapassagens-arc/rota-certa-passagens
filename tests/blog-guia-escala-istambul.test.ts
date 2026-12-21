@@ -16,7 +16,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const VAZIO: BlogParceiros = {
   getyourguide: { partnerId: '', baseUrl: 'https://www.getyourguide.com.br' },
   carro: { url: '' },
-  contato: { whatsapp: '351925307391', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
+  contato: { whatsapp: '351961511856', instagramDm: 'https://ig.me/m/rotacerta.passagens', email: 'contato@rotacertapassagens.com' },
 };
 const ctx = (over: Partial<RenderCtx> = {}): RenderCtx => ({ preview: false, local: false, destino: 'Istambul', campanha: 'escala', parceiros: VAZIO, ...over });
 
@@ -150,7 +150,7 @@ describe('guia Escala em Istambul (content/guias/escala-em-istambul.json)', () =
     expect(producao).not.toContain('Inativo');
     expect(producao).toContain('cta-whatsapp');
     expect(producao).toContain('cta-contato');
-    expect(producao).toContain('https://wa.me/351925307391?text=Oi%2C%20Rota%20Certa!%20Vi%20o%20guia%20Escala%20em%20Istambul');
+    expect(producao).toContain('https://wa.me/351961511856?text=Oi%2C%20Rota%20Certa!%20Vi%20o%20guia%20Escala%20em%20Istambul');
     const previa = renderBlocks(body, ctx({ preview: true }), true);
     expect(previa.match(/cta-inativo/g)).toHaveLength(2);
     expect(previa.match(/aviso-afiliado/g)).toHaveLength(2);
