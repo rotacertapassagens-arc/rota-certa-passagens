@@ -24,7 +24,8 @@ type Post = {
   featured: number; body: string; reading_minutes: number; published_at: string | null; updated_at: string;
 };
 
-const WHATSAPP = `https://wa.me/${BLOG_PARCEIROS.contato.whatsapp}`;
+// Mensagem pronta: o bot do WhatsApp já responde pedindo origem, destino, datas e pessoas (24/12/2026).
+const WHATSAPP = `https://wa.me/${BLOG_PARCEIROS.contato.whatsapp}?text=${encodeURIComponent('Olá! Quero um orçamento de passagem.')}`;
 const CSP = "default-src 'self'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'; object-src 'none'; script-src 'self' https://connect.facebook.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com; media-src 'self' blob:; frame-src https://www.google.com; connect-src 'self' https://www.facebook.com https://connect.facebook.net https://cloudflareinsights.com; upgrade-insecure-requests";
 const MEDIA_URL = /^\/media\/blog\/[0-9a-f-]{36}\/(g|m)$/;
 const ASSET_URL = /^\/assets\/blog\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/;
